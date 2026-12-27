@@ -14,13 +14,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "PennyWise AI", template: "%s | PennyWise AI" },
-  description: "An expense tracker in early development.",
+  description: 
+    "See what you spend, set limits that suit you, and spot habits before they get expensive.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
