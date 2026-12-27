@@ -2,8 +2,8 @@
 
 An expense tracker, built step by step as a learning project.
 
-**Status: Phase 1.** The landing page, app layout, Supabase clients and health
-check are in place. There is no login, database or AI yet.
+**Status: Phase 2.** The landing page, app layout and database are in place.
+There is no login, data entry or AI yet.
 
 ## Stack
 
@@ -61,6 +61,53 @@ the database.
 | 503 | `unreachable` | Supabase didn't answer, or rejected the request |
 | 503 | `not_configured` | An environment variable is missing or invalid |
 
+## Database
+
+The tables, security rules and starting data live in `supabase/migrations/`.
+Change the database by adding a new migration, never by editing one that has
+already been applied or by using the Supabase dashboard.
+
+| Table | What it holds |
+| --- | --- |
+| `currencies` | Allowed currencies and how many decimals each one has |
+| `profiles` | One row per user, with their chosen currency |
+| `categories` | Shared default categories and each user's own |
+| `transactions` | Income and expenses |
+| `budgets` | Monthly limits, for one category or the whole month |
+
+Row Level Security is on for every table, so users can only reach their own rows.
+
+Connect the Supabase CLI once:
+
+```bash
+npx supabase login
+npx supabase link --project-ref your-project-ref
+```
+
+| Task | Command |
+| --- | --- |
+| Preview new migrations | `npx supabase db push --remote --dry-run` |
+| Apply them | `npx supabase db push --remote` |
+| Test the security rules | `npx supabase db query --remote --file supabase/tests/phase2.sql` |
+
+The security tests create two test users inside a transaction that is rolled
+back, so they leave nothing behind.
+
+After changing the database, update the TypeScript types:
+
+```bash
+npm run db:types
+```
+
+## Money
+
+Amounts are exact `numeric` values in the database and text in the app, never
+JavaScript numbers, which can't hold every decimal exactly. Add and compare
+amounts in SQL. When reading an amount, cast it to text: `amount::text`.
+
+- `parseAmount` in `lib/money.ts` checks an amount someone typed.
+- `formatMoney` shows it with the right symbol and decimals.
+
 ## Folders
 
 | Path | What's inside |
@@ -71,6 +118,9 @@ the database.
 | `components/` | Sidebar and empty state |
 | `components/ui/` | shadcn/ui components |
 | `lib/env.ts` | Environment variable checks |
+| `lib/money.ts` | Amount checking and formatting |
+| `lib/database.types.ts` | Types generated from the database |
+| `supabase/` | Migrations and security tests |
 | `lib/supabase/` | Browser and server Supabase clients |
 
 ## Checks
@@ -78,5 +128,6 @@ the database.
 ```bash
 npm run lint
 npm run typecheck
+npm run test
 npm run build
 ```
