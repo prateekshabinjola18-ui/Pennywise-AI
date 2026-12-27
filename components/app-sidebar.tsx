@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   PiggyBank,
+  Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +13,7 @@ import { usePathname } from "next/navigation";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -26,9 +28,10 @@ const links = [
   { href: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { href: "/budgets", label: "Budgets", icon: PiggyBank },
   { href: "/assistant", label: "Assistant", icon: MessageCircle },
+  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({ footer }: { footer: React.ReactNode }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
 
@@ -73,6 +76,7 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter className="border-t py-3">{footer}</SidebarFooter>
     </Sidebar>
   );
 }

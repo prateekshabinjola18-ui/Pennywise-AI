@@ -28,8 +28,8 @@ export async function createClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Server Components can't write cookies. When auth is added,
-            // proxy.ts will refresh sessions instead.
+            // Server Components can't write cookies.
+            // proxy.ts refreshes sessions instead.
           }
         },
       },

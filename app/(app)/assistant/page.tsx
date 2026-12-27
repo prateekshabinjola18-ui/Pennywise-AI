@@ -2,10 +2,13 @@ import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/empty-state";
+import { requireMember } from "@/lib/auth/user";
 
 export const metadata: Metadata = { title: "Assistant" };
 
-export default function AssistantPage() {
+export default async function AssistantPage() {
+  await requireMember();
+
   return (
     <>
       <h1 className="text-2xl font-semibold">Assistant</h1>

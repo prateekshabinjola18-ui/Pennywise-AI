@@ -2,10 +2,13 @@ import { LayoutDashboard } from "lucide-react";
 import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/empty-state";
+import { requireMember } from "@/lib/auth/user";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await requireMember();
+
   return (
     <>
       <h1 className="text-2xl font-semibold">Dashboard</h1>
