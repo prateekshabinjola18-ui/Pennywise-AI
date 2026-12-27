@@ -2,8 +2,8 @@
 
 An expense tracker, built step by step as a learning project.
 
-**Status: Phase 2.** The landing page, app layout and database are in place.
-There is no login, data entry or AI yet.
+**Status: Phase 3.** You can sign up, confirm your email, choose a currency, log
+in, log out and reset your password. Adding expenses, budgets and AI come later.
 
 ## Stack
 
@@ -41,7 +41,7 @@ You need Node.js 22 or newer and a free [Supabase](https://supabase.com) project
    npm run dev
    ```
 
-The pages work without steps 2 and 3, but the health check doesn't.
+Without steps 2 and 3, only the landing page works.
 
 ## Health check
 
@@ -99,6 +99,35 @@ After changing the database, update the TypeScript types:
 npm run db:types
 ```
 
+## Accounts
+
+| Path | Who can open it |
+| --- | --- |
+| `/signup`, `/login` | Logged-out visitors; others go to the dashboard |
+| `/forgot-password` | Anyone |
+| `/reset-password` | Someone who just opened a reset link |
+| `/welcome` | Logged-in users without a currency |
+| App pages and `/settings` | Logged-in users with a currency |
+
+`proxy.ts` refreshes sessions and redirects visitors. Every private page and
+Server Action also checks the user itself, using the functions in
+`lib/auth/user.ts`. Always do this for new pages, and add their paths to
+`lib/auth/redirects.ts`.
+
+Supabase needs these settings, all under **Authentication**:
+
+- **SMTP:** a custom sender. The built-in one only emails your Supabase team.
+- **Site URL:** the live address.
+- **Redirect URLs:** `/auth/confirm` on both `http://localhost:3000` and the
+  live address.
+- **Email provider:** confirm email on, and at least 8 password characters.
+- **Email templates:** links must be
+  `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email` for signup, and
+  the same with `type=recovery` for password resets.
+
+The built-in sender and templates also work for testing, but each link must be
+opened in the browser that asked for it.
+
 ## Money
 
 Amounts are exact `numeric` values in the database and text in the app, never
@@ -118,6 +147,10 @@ amounts in SQL. When reading an amount, cast it to text: `amount::text`.
 | `components/` | Sidebar and empty state |
 | `components/ui/` | shadcn/ui components |
 | `lib/env.ts` | Environment variable checks |
+| `app/(auth)/` | Signup, login, onboarding and password pages |
+| `components/auth/` | Account forms and the log out button |
+| `lib/auth/` | User checks, form rules and safe redirects |
+| `proxy.ts` | Session refresh and redirects on each request |
 | `lib/money.ts` | Amount checking and formatting |
 | `lib/database.types.ts` | Types generated from the database |
 | `supabase/` | Migrations and security tests |

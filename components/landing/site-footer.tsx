@@ -13,12 +13,11 @@ const groups = [
     ],
   },
   {
-    title: "In the app",
+    title: "Your account",
     links: [
+      { href: "/signup", label: "Sign up" },
+      { href: "/login", label: "Log in" },
       { href: "/dashboard", label: "Dashboard" },
-      { href: "/transactions", label: "Transactions" },
-      { href: "/budgets", label: "Budgets" },
-      { href: "/assistant", label: "Assistant" },
     ],
   },
 ];

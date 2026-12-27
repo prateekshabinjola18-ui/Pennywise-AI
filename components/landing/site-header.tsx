@@ -40,12 +40,14 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <ButtonLink
-          href="/dashboard"
-          className="hidden h-9 px-4 text-sm md:inline-flex"
-        >
-          Get started
-        </ButtonLink>
+        <div className="hidden gap-2 md:flex">
+          <ButtonLink href="/login" look="outline" className="h-9 px-4 text-sm">
+            Log in
+          </ButtonLink>
+          <ButtonLink href="/signup" className="h-9 px-4 text-sm">
+            Get started
+          </ButtonLink>
+        </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger
@@ -73,7 +75,10 @@ export function SiteHeader() {
                 </a>
               ))}
             </nav>
-            <ButtonLink href="/dashboard">Get started</ButtonLink>
+            <ButtonLink href="/signup">Get started</ButtonLink>
+            <ButtonLink href="/login" look="outline">
+              Log in
+            </ButtonLink>
           </SheetContent>
         </Sheet>
       </div>

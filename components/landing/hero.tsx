@@ -22,7 +22,7 @@ export function Hero() {
             they get expensive.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/dashboard" className="group">
+            <ButtonLink href="/signup" className="group">
               Get started
               <ArrowRight
                 aria-hidden="true"
@@ -34,8 +34,8 @@ export function Hero() {
             </ButtonLink>
           </div>
           <p className="mt-6 max-w-sm text-sm text-balance text-sage">
-            Early preview: you can look around the app, but it doesn&apos;t save
-            data yet.
+            Early preview: you can create an account, but adding expenses
+            isn&apos;t available yet.
           </p>
         </div>
 

@@ -17,10 +17,10 @@ export function FinalCta() {
             Every rupee has a story. Start reading yours.
           </h2>
           <p className="mt-5 max-w-md text-lg text-pretty text-sage">
-            Take a look around the early preview. There&apos;s nothing to sign
-            up for.
+            Create an account to join the early preview. Adding expenses is the
+            next step we&apos;re building.
           </p>
-          <ButtonLink href="/dashboard" className="mt-9">
+          <ButtonLink href="/signup" className="mt-9">
             Get started
           </ButtonLink>
         </div>
