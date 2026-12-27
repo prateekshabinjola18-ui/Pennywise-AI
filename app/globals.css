@@ -48,6 +48,26 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Landing page colours: bottle green, copper and cool off-white. */
+@theme {
+  --color-ink: #08261e;
+  --color-pine: #14493a;
+  --color-fern: #2c7a60;
+  --color-moss: #50665e;
+  --color-sage: #afc9be;
+  --color-mist: #eef3f0;
+  --color-copper-light: #f0ad7b;
+  --color-copper-pale: #f8dcc6;
+
+  --animate-drift: drift 7s ease-in-out infinite;
+
+  @keyframes drift {
+    50% {
+      translate: 0 -10px;
+    }
+  }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -125,6 +145,6 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply font-sans motion-safe:scroll-smooth;
   }
 }
