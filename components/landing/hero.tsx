@@ -52,6 +52,7 @@ export function Hero() {
           />
           <Image
             src="/images/coin.webp"
+            loading="eager"
             width={424}
             height={434}
             alt=""
@@ -60,6 +61,7 @@ export function Hero() {
           />
           <Image
             src="/images/coin.webp"
+            loading="eager"
             width={424}
             height={434}
             alt=""

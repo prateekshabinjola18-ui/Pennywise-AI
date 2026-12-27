@@ -11,19 +11,49 @@ Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Supabase and Zod.
 
 ## Run it locally
 
-You need Node.js 22 or newer.
+You need Node.js 22 or newer and a free [Supabase](https://supabase.com) project.
 
-1. Install the packages: `npm install`
-2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and
-   publishable key. The pages work without this step; the health check doesn't.
-3. Start the app: `npm run dev`
-4. Open http://localhost:3000
+1. Install the packages:
 
-Never commit `.env.local`. Git already ignores it.
+   ```bash
+   npm install
+   ```
+
+2. Create your settings file by copying the example:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Open `.env.local` and fill in both values from your Supabase project:
+
+   | Variable | Value |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | The project URL, like `https://your-project.supabase.co` |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key, which starts with `sb_publishable_` |
+
+   Both values are visible in the browser, so never use a secret or
+   `service_role` key. Git ignores `.env.local`; never commit it.
+
+4. Start the app, then open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+The pages work without steps 2 and 3, but the health check doesn't.
 
 ## Health check
 
-`GET /api/health` asks Supabase whether it is running.
+With the app running, open http://localhost:3000/api/health. A working setup
+returns:
+
+```json
+{ "status": "ok", "supabase": "reachable" }
+```
+
+This shows that Supabase Auth is reachable and accepts your key. It doesn't test
+the database.
 
 | Status | `supabase` value | Meaning |
 | --- | --- | --- |
